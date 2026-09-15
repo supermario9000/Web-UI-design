@@ -1,21 +1,33 @@
-# Web UI design
+# Tiny Turntles
 
-User Interface university tasks and personal projects.   
+## Description
 
-1 project:  
-Fishing game with only html and css. No javascript whatsoever.  
-https://github.com/supermario9000/Web-UI-design/tree/zuvyciu-zaidimas-be-JS  
-The release is published as "v1_no_js". Project text and comments are lithuanian.  
+Project is made for the 3rd semester of Vilnius University's software engineering program. Specifically for the User interface design course.  
 
-2 project:  
-Simple HTML + CSS + JavaScript calculator. I made a bomb - inspired calculator which flashes a red light after entering specific numbers.  
-https://github.com/supermario9000/Web-UI-design/tree/calculator-bomb-webApp  
-The release is not published as more changes will be made someday.  
+Any use of assets without owner's permission is prohibited and will be taken legal action against.
 
-3 project:
-Simple HTML + CSS + JavaScript personal data collection form with language selector.  
-https://github.com/supermario9000/Web-UI-design/tree/personal_data_form  
-I didn't feel too much passion about this project. No release will be made.  
+The project's idea is a card memory game, but with a fun twist: the cards are actually turtles.  
+Each turtle has a spot on it's belly where symbols from the symbol library are randomly drawn.  
+The user's mission is to match two turtles with the same symbol.  
+There are three levels to choose from: 1, 2, 3, respectfully getting harder.  
+The application can be ran on the local network for users to try. To do so, the .bat script has to be ran, which starts a PHP script.  
+There is a global leaderboard with top user solution times and mistake counts, saved in .json files on the backend.  
+The leaderboard prioritizes mistake count first, then time spent.
 
-4 project:
-Upcoming.
+## Pictures
+
+The main menu page:  
+<img width="1917" height="862" alt="image" src="https://github.com/user-attachments/assets/8966905c-999d-4323-8f27-3a22fed74139" />  
+
+The game page (before starting):  
+<img width="1917" height="862" alt="image" src="https://github.com/user-attachments/assets/1292d7e2-e891-4473-b957-660864e8a479" />  
+
+The game page (started):  
+<img width="1917" height="866" alt="image" src="https://github.com/user-attachments/assets/92dace4b-e6e8-433d-be56-80406de0104f" />  
+
+Flipping the turtles:  
+<img width="1917" height="865" alt="image" src="https://github.com/user-attachments/assets/79875741-f833-4aa3-91e1-247f4a8f8172" />  
+
+
+
+
