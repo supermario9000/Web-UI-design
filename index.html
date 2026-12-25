@@ -1,59 +1,60 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tiny Turntles</title>
-    <link rel="icon" href="assets/Simple pngs/mini_turt.png" type="image/x-icon">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#d9dde1">
+    <title>Games</title>
     <link rel="stylesheet" href="index.css">
+    <script src="index.js" defer></script>
 </head>
 <body>
-    <div class="main">
-        <img src="assets/Simple pngs/Game title.png" class="title_img" alt="Game Title"/>
-        <img src="assets/Simple pngs/vezliukas.png" class="big_turtle_img" alt="Turtle big"/>
+    <svg class="ribbons" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M-100 620 C 300 420, 700 820, 1700 480 L 1700 560 C 800 900, 300 520, -100 720 Z" />
+        <path d="M-100 700 C 400 560, 900 900, 1700 640 L 1700 680 C 900 960, 400 640, -100 760 Z" />
+    </svg>
 
-        <button class="leaderboard-btn" onclick="showLeaderboard()">🏆 Leaderboard</button>
+    <header class="topbar">
+        <h1 class="channel">games</h1>
+        <time class="clock" id="clock"></time>
+    </header>
 
-        <div class="level_container">
-            <div class="level_img_container">
-                <img src="assets/Simple pngs/Level1.png" class="container_img_1" alt="Level 1"/>
-                <a href="game.html?level=easy" class="start_button"></a>
-            </div>
-            <div class="level_img_container">
-                <img src="assets/Simple pngs/Level2.png" class="container_img_1" alt="Level 2"/>
-                <a href="game.html?level=medium" class="start_button"></a>
-            </div>
-            <div class="level_img_container">
-                <img src="assets/Simple pngs/Level3.png" class="container_img_1" alt="Level 3"/>
-                <a href="game.html?level=hard" class="start_button"></a>
-            </div>
+    <main class="stage">
+        <ul class="tiles" id="tiles" aria-label="Games">
+            <li>
+                <a class="tile tile--turtles" href="games/tiny-turntles/index.html"
+                   data-title="Tiny Turntles" data-desc="Memory match. Flip the shells, find the pairs.">
+                    <img src="games/tiny-turntles/assets/Simple pngs/vezlys.png" alt="">
+                    <span class="sr-only">Tiny Turntles</span>
+                </a>
+            </li>
+            <li>
+                <a class="tile tile--bomb" href="games/calculator/index.html"
+                   data-title="Bomb Calculator" data-desc="A scientific calculator wired to a C4 casing.">
+                    <img src="games/calculator/assets/bomba_csgo.png" alt="">
+                    <span class="sr-only">Bomb Calculator</span>
+                </a>
+            </li>
+            <li>
+                <a class="tile tile--fishing" href="games/fishing/pagrindinis.html"
+                   data-title="Žvejonė" data-desc="Cast a line and try to land every fish in the lake.">
+                    <img src="games/fishing/assets/lydeka.png" alt="">
+                    <span class="sr-only">Žvejonė</span>
+                </a>
+            </li>
+        </ul>
+
+        <div class="caption" aria-live="polite">
+            <h2 id="caption-title">Tiny Turntles</h2>
+            <p id="caption-desc">Memory match. Flip the shells, find the pairs.</p>
         </div>
+    </main>
 
-    </div>
-
-    <!-- Leaderboard Modal -->
-    <div id="leaderboard-modal" class="modal hidden">
-        <div class="modal-content leaderboard-modal-content">
-            <h2>Leaderboards</h2>
-            <div class="leaderboard-tabs">
-                <button class="tab-btn active" onclick="switchLeaderboardLevel('easy')">Easy</button>
-                <button class="tab-btn" onclick="switchLeaderboardLevel('medium')">Medium</button>
-                <button class="tab-btn" onclick="switchLeaderboardLevel('hard')">Hard</button>
-            </div>
-            <table class="scoreboard-table">
-                <thead>
-                    <tr>
-                        <th>Rank</th>
-                        <th>Username</th>
-                        <th>Time (s)</th>
-                        <th>Moves</th>
-                        <th>Mistakes</th>
-                    </tr>
-                </thead>
-                <tbody id="leaderboard-body">
-                </tbody>
-            </table>
-            <button class="modal-button" onclick="closeLeaderboard()">Close</button>
-        </div>
-    </div>
-    <script src="index.js"></script>
+    <footer class="hints">
+        <button class="hint" type="button" id="hint-a"><span class="btn btn--a">A</span>play</button>
+        <button class="hint" type="button" id="hint-prev"><span class="btn btn--dir">‹</span></button>
+        <button class="hint" type="button" id="hint-next"><span class="btn btn--dir">›</span>browse</button>
+        <span class="counter" id="counter">1 of 3</span>
+    </footer>
+</body>
+</html>
