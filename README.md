@@ -1,33 +1,23 @@
-# Tiny Turntles
+# Games
 
-## Description
+The site root is a simple game-selection menu. The three games are kept in
+separate folders so their pages, scripts, and assets do not overwrite each
+other:
 
-Project is made for the 3rd semester of Vilnius University's software engineering program. Specifically for the User interface design course.  
+- `games/tiny-turntles/` — Tiny Turntles memory game
+- `games/calculator/` — Bomb Calculator
+- `games/fishing/` — Žvejonė fishing game
 
-Any use of assets without owner's permission is prohibited and will be taken legal action against.
+The old personal-data form branch is not included.
 
-The project's idea is a card memory game, but with a fun twist: the cards are actually turtles.  
-Each turtle has a spot on it's belly where symbols from the symbol library are randomly drawn.  
-The user's mission is to match two turtles with the same symbol.  
-There are three levels to choose from: 1, 2, 3, respectfully getting harder.  
-The application can be ran on the local network for users to try. To do so, the .bat script has to be ran, which starts a PHP script.  
-There is a global leaderboard with top user solution times and mistake counts, saved in .json files on the backend.  
-The leaderboard prioritizes mistake count first, then time spent.
+## FTP deployment
 
-## Pictures
+Upload the contents of this repository to the website's document root and
+preserve the folder structure. Open the site root (or its `index.html` file) to
+show the game menu. The game links are relative, so the site can also live in a
+subfolder of the domain.
 
-The main menu page:  
-<img width="1917" height="862" alt="image" src="https://github.com/user-attachments/assets/8966905c-999d-4323-8f27-3a22fed74139" />  
-
-The game page (before starting):  
-<img width="1917" height="862" alt="image" src="https://github.com/user-attachments/assets/1292d7e2-e891-4473-b957-660864e8a479" />  
-
-The game page (started):  
-<img width="1917" height="866" alt="image" src="https://github.com/user-attachments/assets/92dace4b-e6e8-433d-be56-80406de0104f" />  
-
-Flipping the turtles:  
-<img width="1917" height="865" alt="image" src="https://github.com/user-attachments/assets/79875741-f833-4aa3-91e1-247f4a8f8172" />  
-
-
-
-
+The Tiny Turntles game works as a static site, but saving leaderboard scores
+requires PHP support and write permission for the JSON files in
+`games/tiny-turntles/data/`. Without that, the static leaderboard files can be
+read but new scores cannot be saved.
