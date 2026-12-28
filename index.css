@@ -3,7 +3,7 @@
     --ink-soft: #6b7178;
     --green: #5dc21e;
     --green-deep: #2f8a0c;
-    --tile-w: clamp(210px, 34vw, 440px);
+    --tile-w: clamp(200px, min(34vw, (100dvh - 380px) * 1.15), 440px);
     color-scheme: light;
     font-family: "Segoe UI", "Segoe UI Variable", Tahoma, system-ui, sans-serif;
     color: var(--ink);
@@ -16,6 +16,9 @@
 html,
 body {
     height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+    touch-action: pan-y;
 }
 
 body {
@@ -90,9 +93,11 @@ body {
     position: relative;
     z-index: 1;
     display: grid;
-    align-content: center;
+    align-content: safe center;
     gap: 10px;
     padding: 0 8vw;
+    overflow: hidden;
+    touch-action: pan-y;
     perspective: 1400px;
     perspective-origin: 30% 45%;
 }
@@ -168,6 +173,15 @@ body {
 
 .tile--fishing {
     background: linear-gradient(#3d8fbf, #165073);
+}
+
+.tile--anatomist {
+    background: radial-gradient(circle at 50% 40%, #c1654c, #7a2a1c 72%);
+}
+
+.tile--anatomist img {
+    height: 78%;
+    transform: rotate(-5deg);
 }
 
 .tile--fishing img {
@@ -277,7 +291,7 @@ li.is-active .tile {
 
 @media (max-width: 600px) {
     :root {
-        --tile-w: min(72vw, 320px);
+        --tile-w: clamp(200px, min(72vw, (100dvh - 360px) * 1.15), 320px);
     }
 
     .stage {

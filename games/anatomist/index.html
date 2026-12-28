@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anatomo dirbtuvės</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="../home-button.css">
+</head>
+<body>
+<a class="home-btn" href="../../index.html" aria-label="Game menu" title="Game menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></svg></a>
+<main id="app">
+
+    <!-- 1. Pradžia -->
+    <section class="screen active" id="title">
+        <div class="hero" id="title-art"></div>
+        <h1>Anatomo dirbtuvės</h1>
+        <p class="sub">Tyrimas pagal Aristotelio veikalą <em>On Respiration</em> („Apie kvėpavimą“)</p>
+        <blockquote>
+            “The inner parts of man are for the most part unknown, so we must examine the inner parts
+            of other animals whose nature is similar to that of man.”
+            <cite>Aristotle, <em>History of Animals</em> 494b</cite>
+        </blockquote>
+        <p>Tu – Aristotelio mokinys. Žmogus ant stalo kol kas neveikia.
+           Ištirk keturis gyvūnus ir pritaikyk tai, ką sužinojai. Stenkis nenužudyti paciento.</p>
+        <button class="btn primary" id="start" data-go="patient">Pradėti skrodimą</button>
+    </section>
+
+    <!-- 1b. Pacientas (apsirengęs) -->
+    <section class="screen" id="patient">
+        <h2>Pacientas</h2>
+        <p class="sub" id="patient-text"></p>
+        <div id="patient-human"></div>
+        <button class="btn primary" id="undress">Nurengti</button>
+    </section>
+
+    <!-- 2. Skrodimo stalas -->
+    <section class="screen" id="table">
+        <h2>Skrodimo stalas</h2>
+        <p class="sub">Pasirink gyvūną tyrimui.</p>
+        <div class="cards" id="cards"></div>
+        <div class="patient">
+            <div id="table-human"></div>
+            <p class="small" id="table-status"></p>
+        </div>
+        <button class="btn primary" id="to-final" disabled>Atgaivinti žmogų</button>
+    </section>
+
+    <!-- 3. Gyvūno raundas (pildo game.js) -->
+    <section class="screen" id="round"></section>
+
+    <!-- 4. Verdiktas (pildo game.js) -->
+    <section class="screen" id="verdict"></section>
+
+    <!-- 5. Finalas: dumplės (pildo game.js) -->
+    <section class="screen" id="final"></section>
+
+    <!-- 6. Pabaiga (pildo game.js) -->
+    <section class="screen" id="end"></section>
+
+</main>
+<script src="game.js"></script>
+</body>
+</html>

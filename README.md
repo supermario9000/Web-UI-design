@@ -1,12 +1,13 @@
 # Games
 
-The site root is a simple game-selection menu. The three games are kept in
+The site root is a simple game-selection menu. The four games are kept in
 separate folders so their pages, scripts, and assets do not overwrite each
 other:
 
 - `games/tiny-turntles/` — Tiny Turntles memory game
 - `games/calculator/` — Bomb Calculator
 - `games/fishing/` — Žvejonė fishing game
+- `games/anatomist/` — Anatomo dirbtuvės, an Aristotle anatomy game
 
 The old personal-data form branch is not included.
 

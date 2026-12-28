@@ -7,24 +7,6 @@ body {
     background-color: #938a75;
 }
 
-.game-menu-link {
-    position: fixed;
-    top: 16px;
-    left: 16px;
-    z-index: 2;
-    padding: 10px 14px;
-    border-radius: 8px;
-    background: rgba(24, 31, 43, 0.8);
-    color: white;
-    font: 600 14px Arial, sans-serif;
-    text-decoration: none;
-}
-
-.game-menu-link:hover,
-.game-menu-link:focus-visible {
-    background: #181f2b;
-}
-
 .calculator {
     width: 450px;
     height: 95vh;

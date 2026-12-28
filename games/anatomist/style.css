@@ -1,0 +1,165 @@
+:root {
+    --paper: #f3e9d2;
+    --paper-dark: #e6d6b0;
+    --ink: #3b2a1a;
+    --muted: #7a6248;
+    --accent: #9c3d2b;
+    --good: #3f7a3a;
+    --bad: #a8322a;
+}
+
+* { box-sizing: border-box; }
+
+html, body { overflow-x: hidden; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--paper) url("assets/bg.png") center / cover fixed;
+    color: var(--ink);
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.45;
+}
+
+#app {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 20px 16px 40px;
+}
+
+.screen { display: none; text-align: center; }
+.screen.active { display: block; animation: fade .25s ease; }
+
+h1 { font-size: 1.9rem; margin: 8px 0 4px; }
+h2 { font-size: 1.5rem; margin: 4px 0; }
+.sub { color: var(--muted); margin-top: 0; }
+.small { font-size: .9rem; color: var(--muted); }
+
+blockquote {
+    margin: 16px 0;
+    padding: 12px 14px;
+    background: var(--paper-dark);
+    border-left: 4px solid var(--accent);
+    text-align: left;
+    font-style: italic;
+}
+cite { display: block; margin-top: 6px; font-size: .85rem; font-style: normal; color: var(--muted); }
+
+/* Buttons */
+.btn {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    margin: 10px 0;
+    padding: 12px 16px;
+    border: 2px solid var(--ink);
+    border-radius: 10px;
+    background: #fffaf0;
+    color: var(--ink);
+    font: inherit;
+    font-size: 1rem;
+    cursor: pointer;
+}
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: bold; }
+.btn:disabled { opacity: .4; cursor: default; }
+.btn:active:not(:disabled) { transform: scale(.98); }
+
+/* Art: image if present, emoji placeholder otherwise */
+.art img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.art .emo, .hero .emo { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
+.hero { width: 160px; height: 160px; margin: 0 auto; font-size: 120px; }
+.specimen { width: min(300px, 100%); height: 200px; margin: 8px auto; font-size: 160px; }
+.art.flip img { transform: scaleX(-1); }
+
+/* Specimen cards */
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+.card {
+    position: relative;
+    padding: 10px;
+    border: 2px solid var(--ink);
+    border-radius: 12px;
+    background: #fffaf0;
+    font: inherit;
+    color: var(--ink);
+    cursor: pointer;
+}
+.card .art { width: 100%; height: 90px; margin: 0 auto 4px; font-size: 64px; }
+.card.done { background: #e4efd9; border-color: var(--good); }
+.card.done::after { content: "✅"; position: absolute; top: 6px; right: 8px; }
+
+img { image-rendering: pixelated; }
+
+/* The human: every layer is a full-size image on the same 890×1550 canvas */
+.human {
+    position: relative;
+    width: 180px;
+    aspect-ratio: 890 / 1550;
+    margin: 0 auto;
+}
+.human.small { width: 120px; }
+.layer { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.layer.new { animation: pop .5s ease; }
+
+/* Dressed ↔ undressed */
+.layer.robe, .layer.cavity { transition: opacity .7s ease, transform .7s ease; }
+.human.dressed .cavity { opacity: 0; }
+.human.opened .cavity { opacity: 1; }
+.human.undressed .robe { opacity: 0; transform: translate(30%, -12%) rotate(14deg); }
+
+/* Layer effects (CSS instead of extra drawings) */
+.layer.glow { filter: drop-shadow(0 0 4px #ffb000) drop-shadow(0 0 10px #ff5a00); }
+.layer.balloon { transform: scale(1.9); transform-origin: 50% 27%; filter: hue-rotate(-40deg) saturate(1.5); }
+.layer.strike { filter: grayscale(1); opacity: .8; }
+.layer.full { inset: -6% -12%; width: 124%; height: 112%; object-fit: fill; }
+.layer.ice { opacity: .75; }
+/* Water fills x 0–84.5%, y 16–88.5% of its canvas: stretch that area over the whole body */
+.layer.water { inset: auto; left: 0; top: -22.15%; width: 118.4%; height: 138%; object-fit: fill; opacity: .6; }
+
+/* Whole-body effects */
+.human.death .layer:not(.full):not(.water) { filter: saturate(.35); }
+.human.frozen .layer:not(.full) { filter: saturate(.3) hue-rotate(160deg) brightness(1.1); }
+.human.burnt .layer:not(.full) { filter: sepia(.8) brightness(.6); }
+.human.mutation { filter: hue-rotate(70deg); }
+.patient { margin: 16px 0 4px; padding: 10px; border: 2px dashed var(--muted); border-radius: 12px; }
+
+/* Round */
+.organs { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 8px 0; }
+.chip {
+    min-height: 40px;
+    padding: 6px 14px;
+    border: 2px solid var(--muted);
+    border-radius: 20px;
+    background: #fffaf0;
+    font: inherit;
+    color: var(--ink);
+    cursor: pointer;
+}
+.chip.seen { border-color: var(--accent); background: var(--paper-dark); }
+.fact { min-height: 3em; margin: 6px 0 14px; padding: 8px 12px; background: var(--paper-dark); border-radius: 8px; text-align: left; }
+.question { font-weight: bold; font-size: 1.1rem; margin: 16px 0 6px; }
+
+/* Aristotle speech bubble */
+.speech { display: flex; gap: 10px; align-items: flex-start; margin: 14px 0; text-align: left; }
+.speech .art { flex: 0 0 56px; width: 56px; height: 56px; font-size: 40px; line-height: 1; overflow: hidden; }
+.bubble { flex: 1; min-width: 0; padding: 10px 12px; background: #fffaf0; border: 2px solid var(--ink); border-radius: 12px; }
+.ref { display: block; margin-top: 4px; font-size: .8rem; color: var(--muted); }
+
+.verdict-title { font-size: 1.6rem; margin: 6px 0; }
+.verdict-title.good { color: var(--good); }
+.verdict-title.bad { color: var(--bad); }
+
+/* Final */
+.steps { display: grid; gap: 8px; margin: 12px 0; }
+.step { text-align: left; }
+.step.picked { background: #e4efd9; border-color: var(--good); }
+.step .num { display: inline-block; width: 1.6em; font-weight: bold; color: var(--good); }
+
+.deaths { font-size: 1.3rem; font-weight: bold; color: var(--bad); }
+
+/* Animations */
+.shake { animation: shake .4s ease; }
+.breathing { animation: breathe 2.4s ease-in-out infinite; }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pop { 0% { transform: scale(0); } 70% { transform: scale(1.2); } 100% { transform: scale(1); } }
+@keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+@keyframes breathe { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }

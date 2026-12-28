@@ -14,24 +14,6 @@ body {
     padding: 0;
 }
 
-.game-menu-link {
-    position: fixed;
-    top: 16px;
-    left: 16px;
-    z-index: 10;
-    padding: 10px 14px;
-    border-radius: 8px;
-    background: rgba(11, 36, 71, 0.8);
-    color: white;
-    font: 600 14px Arial, sans-serif;
-    text-decoration: none;
-}
-
-.game-menu-link:hover,
-.game-menu-link:focus-visible {
-    background: #0b2447;
-}
-
 .atgal {
     position: absolute;
     max-height: 40px;
