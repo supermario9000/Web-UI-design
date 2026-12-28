@@ -558,33 +558,32 @@ function validateUsername() {
     }
 }
 
-// Compute a card width that fits both container width and height
+// Fit every card on screen: pick the column count that gives the biggest cards
+// for the board's current shape (e.g. 8x4 on a wide screen, 4x8 on a phone),
+// then size the cards so all rows fit without scrolling.
 function sizeCardsToContainer(container, cfg) {
     const styles = getComputedStyle(container);
-    const colGap = parseFloat(styles.columnGap) || parseFloat(styles.gap) || 0;
-    const rowGap = parseFloat(styles.rowGap) || parseFloat(styles.gap) || colGap;
-    const rect = container.getBoundingClientRect();
-    const availableW = rect.width - colGap * (cfg.cols - 1);
-    const availableH = rect.height - rowGap * (cfg.rows - 1);
-    const widthPerCol = availableW / cfg.cols;
+    const colGap = parseFloat(styles.columnGap) || 0;
+    const rowGap = parseFloat(styles.rowGap) || colGap;
+    // Content box only: padding is not space the cards can use.
+    const width = container.clientWidth - parseFloat(styles.paddingLeft) - parseFloat(styles.paddingRight);
+    const height = container.clientHeight - parseFloat(styles.paddingTop) - parseFloat(styles.paddingBottom);
+    const count = container.querySelectorAll('.card').length || cfg.count;
 
-    // Read border sizes from a card (assumes uniform border)
-    const sampleCard = container.querySelector('.card');
-    const cs = sampleCard ? getComputedStyle(sampleCard) : null;
-    const bL = cs ? parseFloat(cs.borderLeftWidth) || 0 : 0;
-    const bR = cs ? parseFloat(cs.borderRightWidth) || 0 : 0;
-    const bT = cs ? parseFloat(cs.borderTopWidth) || 0 : 0;
-    const bB = cs ? parseFloat(cs.borderBottomWidth) || 0 : 0;
-    const wBorder = bL + bR;
-    const hBorder = bT + bB;
+    let best = { cols: cfg.cols, cardW: 0, score: 0 };
+    for (let cols = 1; cols <= count; cols++) {
+        const rows = Math.ceil(count / cols);
+        const fromWidth = (width - colGap * (cols - 1)) / cols;
+        const fromHeight = (height - rowGap * (rows - 1)) / rows / Math.SQRT2;
+        const cardW = Math.min(fromWidth, fromHeight);
+        // Full rows look tidier, so a ragged last row must win by more than 15%.
+        const score = cardW * (count % cols === 0 ? 1.15 : 1) + (cols === cfg.cols ? 0.5 : 0);
+        if (score > best.score) best = { cols, cardW, score };
+    }
 
-    // Derive width from per-row height while considering borders and A4 ratio
-    const hPerRow = availableH / cfg.rows;
-    const widthFromHeightTotal = wBorder + (Math.max(0, hPerRow - hBorder)) / Math.SQRT2;
-
-    // Final card width (include a small safety margin to avoid rounding overflow)
-    const cardW = Math.max(20, Math.floor(Math.min(widthPerCol, widthFromHeightTotal)) - 1);
-    container.style.setProperty('--card-w', `${cardW}px`);
+    container.style.gridTemplateColumns = `repeat(${best.cols}, 1fr)`;
+    // Small safety margin so rounding never pushes the last row off screen.
+    container.style.setProperty('--card-w', `${Math.max(20, Math.floor(best.cardW) - 1)}px`);
 }
 
 // Wait for user to press Play (no auto-start)

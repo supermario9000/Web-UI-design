@@ -3,49 +3,41 @@ body {
     justify-content: center;
     align-items: center;
     height: 100vh;
+    height: 100dvh;
     margin: 0;
+    overflow: hidden;
     background-color: #938a75;
 }
 
+/*
+ * The bomb art is 1900 x 2750 px. The box keeps that shape and scales to the
+ * largest size that fits the screen, so every overlay below is placed in
+ * percentages of the art and stays on top of the part it belongs to.
+ */
 .calculator {
-    width: 450px;
-    height: 95vh;
-    padding: 0;
-
-    background-image: url("assets/bomba_csgo.png");
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: cover;
-
+    --art-ratio: 0.6909; /* 1900 / 2750 */
     position: relative;
+    width: min(100vw, 98dvh * var(--art-ratio));
+    aspect-ratio: 1900 / 2750;
+    container-type: inline-size;
+    background: url("assets/bomba_csgo.png") center / 100% 100% no-repeat;
+    image-rendering: pixelated;
 }
 
-.calculator::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    pointer-events: none;
-}
-
-.calculator > * {
-    position: relative;
-    z-index: 1;
-}
-
+/* Red lamp: art x 200-339, y 140-309 */
 .bomb_light {
-    /* background-color: rgba(255, 0, 0, 0.2); */
-    width: 25px;
-    height: 35px;
     position: absolute;
-    top: 35px;
-    left: 49px;
+    left: 10.53%;
+    top: 5.09%;
+    width: 7.37%;
+    height: 6.18%;
+    border-radius: 50%;
 }
 
 /* animation for special-number trigger */
 .bomb_light.active {
     animation: bomb-pulse 800ms ease-in-out infinite;
-    box-shadow: 0 0 18px 6px rgba(255,24,24,0.6), inset 0 0 8px rgba(255,80,80,0.4);
+    box-shadow: 0 0 18px 6px rgba(255, 24, 24, 0.6), inset 0 0 8px rgba(255, 80, 80, 0.4);
     transform-origin: center;
 }
 
@@ -55,59 +47,61 @@ body {
     100% { transform: scale(1); opacity: 1; }
 }
 
+/* Yellow LCD: art x 580-1429, y 580-939 */
 .display {
-    /* background-color: rgba(255, 255, 255, 0.8); */
-    width: 45%;
-    height: 85px;
     position: absolute;
-    top: 140px;
-    left: 137px;
-    font-size: 1.4rem;
+    left: 30.53%;
+    top: 21.09%;
+    width: 44.74%;
+    height: 13.09%;
+    box-sizing: border-box;
+    padding: 2cqw 2.5cqw;
+    font-size: 5.5cqw;
+    line-height: 1.15;
+    color: #1d1d08;
+    text-align: right;
     white-space: pre-wrap; /* respect inserted newlines */
     overflow-wrap: anywhere;
     overflow-y: auto;
 }
 
+/* Keypad: art x 470-1289, y 1240-2079; keys 140 px with 30-40 px gaps */
 .button_grid {
+    position: absolute;
+    left: 24.74%;
+    top: 45.09%;
+    width: 43.16%;
+    height: 30.55%;
     display: grid;
     grid-template-columns: repeat(5, 1fr);
     grid-template-rows: repeat(5, 1fr);
-    gap: 8px;
-    position: absolute;
-    /* background-color: rgba(200, 200, 200, 0.2); */
-    width: 197px;
-    height: 200px;
-    top: 298px;
-    left: 110px;
-}
-
-.button_grid {
-    min-width: 0;
+    column-gap: 3.66%;
+    row-gap: 4.17%;
 }
 
 .button {
-    box-sizing: border-box;
-    background-color: transparent;
-    border: none; /* remove visible border */
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 8px;
-    font-size: 1rem;
-    line-height: 1;
-    overflow: hidden;
-    white-space: nowrap;
     min-width: 0;
-    max-width: 100%;
+    padding: 0;
+    border: none;
+    border-radius: 6%;
+    background-color: transparent;
+    color: #f2f2f2;
+    font: 600 4.4cqw/1 system-ui, sans-serif;
+    text-shadow: 0 1px 0 rgba(0, 0, 0, 0.6);
+    white-space: nowrap;
+    cursor: pointer;
+    touch-action: manipulation;
 }
 
-.button:hover {
-    background-color: rgba(9, 0, 0, 0.1);
+.button:hover,
+.button:focus-visible {
+    background-color: rgba(255, 255, 255, 0.12);
+    outline: none;
 }
 
-/* Increase visual gap between row 2 and row 3 without changing button size or grid layout.*/
-.button_grid > .button:nth-child(n+11):nth-child(-n+15) {
-    transform: translateY(3px);
-    will-change: transform;
+.button:active {
+    background-color: rgba(0, 0, 0, 0.25);
 }
-

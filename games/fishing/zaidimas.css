@@ -2,16 +2,22 @@
     cursor: url("assets/kabliukas.cur"), url("assets/kabliukas.png") 16 16, pointer !important;
 }
 
+/* The page is exactly one screen tall: header, pond, timer. dvh leaves out the
+   mobile browser's address bar so nothing ends up below the fold. */
 body {
+    display: flex;
+    flex-direction: column;
     height: 100vh;
-    background: linear-gradient(to bottom, 
-    #4facfe 0%, /* procentai veikia kaip keyframes. Nurodo kurioje puslapio dalyje pasiekiama ta spalva */
-    #1e81b0 40%,
-    #154c79 70%,
-    #0b2447 100% 
-    );
+    height: 100dvh;
     margin: 0;
     padding: 0;
+    overflow: hidden;
+    background: linear-gradient(to bottom,
+        #4facfe 0%, /* procentai veikia kaip keyframes. Nurodo kurioje puslapio dalyje pasiekiama ta spalva */
+        #1e81b0 40%,
+        #154c79 70%,
+        #0b2447 100%
+    );
 }
 
 .atgal {
@@ -22,6 +28,7 @@ body {
 }
 
 .virsus {
+    flex: none;
     height: 10vh;
     color: white;
     text-align: center;
@@ -30,78 +37,94 @@ body {
 }
 
 .banglente {
-    max-width: 65%;   
+    max-width: 65%;
 
     animation-duration: 150s; /* 2.5 min animacija */
     animation-name: btn_click_disappear;
 }
-@keyframes btn_click_disappear{
-    0%{
-        scale: 1;
-    }
-    0.1%{
-        scale: 0.9;
-    }
-    0.2% {
-        scale: 1;
-    }
-    1% {
-        scale: 0;
-    }
-    100% {
-        scale: 0;
-    }
+@keyframes btn_click_disappear {
+    0%    { scale: 1; }
+    0.1%  { scale: 0.9; }
+    0.2%  { scale: 1; }
+    1%    { scale: 0; }
+    100%  { scale: 0; }
 }
 
+/*
+ * Pond. It takes whatever height is left and is a size container, so the swim
+ * paths below use cqw / cqh (percent of the pond's width / height) instead of
+ * fixed pixels. That way the fish cross the whole pond on a phone and on a
+ * wide monitor alike, and never swim off screen.
+ */
 .main {
     position: relative;
+    flex: 1 1 0;
+    min-height: 0;
     width: 100%;
-    height: 80vh; /* viewport height. vw - viewport width (panasiai kaip procentai) */
     overflow: hidden;
-    background-color: none;
+    container-type: size;
 
     display: grid;
     grid-template-columns: 20% 20% 20% 20% 20%;
     grid-template-rows: 20% 20% 20% 20% 20%;
-
-    place-items:center;
+    place-items: center;
 }
 
-.main .lydeka{
-    display: inline;
-    background-color:none;
-    width: 300px;
-    align-items: center;
-    grid-area: 3/1; /* 3 eilute, 1 stulpelis */
+/* --- Lydeka (pike) ------------------------------------------------------ */
+
+.main .lydeka {
+    --w: clamp(120px, 24cqw, 200px); /* fish width */
+    --travel: calc(100cqw - var(--w)); /* left edge to right edge */
+    position: absolute;
+    top: 40%;
+    left: 0;
+    width: var(--w);
 
     animation-name: lydeka_juda;
     animation-iteration-count: infinite;
     animation-duration: 15s;
-    z-index: 2; /* hierarchija gride (objektai aukstesniu indeksu bus virs sito objekto) */
+    z-index: 2; /* hierarchija (objektai aukstesniu indeksu bus virs sito objekto) */
 }
+
+.lydeka_img {
+    display: block;
+    width: 100%;
+}
+
+/* Green catch dot on the pike's mouth */
+.lydeka .lydekos_myg {
+    position: absolute;
+    right: -6px;
+    top: calc(50% - 8px);
+    padding: 4px;
+    background-color: #1eb051;
+    border: green 2px solid;
+    border-radius: 50%;
+}
+
 @keyframes lydeka_juda {
     0% {
-        transform: translate(1050px, 100px) scaleX(-1); /* pajudinti 1050px i desine, 100px zemyn */
+        transform: translate(var(--travel), 16cqh) scaleX(-1); /* desiniame krašte, žemiau */
         rotate: 0deg;
         scale: 1;
     }
     23% {
-        transform: translate(0,0) scaleX(-1);
+        transform: translate(0, 0) scaleX(-1);
         rotate: 15deg;
         scale: 1.1;
     }
-    24%{
-        transform: translate(0,0);
+    24% {
+        transform: translate(0, 0);
         rotate: 15deg;
         scale: 1.1;
     }
     35% {
-        transform: translate(200px, 10px); 
+        transform: translate(calc(var(--travel) * 0.19), 1.7cqh);
         rotate: 0deg;
         scale: 1;
     }
     50% {
-        transform: translate(600px, 20px);
+        transform: translate(calc(var(--travel) * 0.57), 3.3cqh);
         rotate: 0deg;
         scale: 1;
     }
@@ -109,39 +132,27 @@ body {
         rotate: -15deg;
         scale: 1.1;
     }
-    99%{
-        transform: translate(1050px, 100px);
+    99% {
+        transform: translate(var(--travel), 16cqh);
         rotate: 0deg;
         scale: 1;
     }
     100% {
-        transform: translate(1050px, 100px) scaleX(-1);
+        transform: translate(var(--travel), 16cqh) scaleX(-1);
         rotate: 0deg;
         scale: 1;
     }
 }
 
-.lydeka_img {
-    width: 200px;
-}
-
-.lydeka .lydekos_myg {
-    display: inline;
-    margin-top: 12px;
-    padding: 4px;
-    background-color: #1eb051;
-    color: green;
-    border: green 2px solid;
-    border-radius: 50%;
-    position: absolute;
-}
+/* --- Ešerys (perch) ----------------------------------------------------- */
 
 .main .eserys {
-    display: inline;
-    background-color:none;
-    width: 200px;
-    align-items: center;
-    grid-area: 3/2; /* 3 eilute, 2 stulpelis */
+    --w: clamp(90px, 18cqw, 150px);
+    --travel: calc(100cqw - var(--w));
+    position: absolute;
+    top: 42%;
+    left: 0;
+    width: var(--w);
 
     animation-name: eserys_juda;
     animation-iteration-count: infinite;
@@ -150,136 +161,78 @@ body {
 }
 
 .eserys_img {
-    width: 150px;
+    display: block;
+    width: 100%;
 }
 
+/* Green catch dot on the perch's mouth */
 .eserys .eserio_myg {
-    display: inline;
-    margin-top: 32px;
-    margin-left: 3px;
-    padding: 8px;
+    position: absolute;
+    right: -8px;
+    top: calc(60% - 10px);
+    padding: 6px;
     background-color: #1eb051;
-    color: green;
     border: green 2px solid;
     border-radius: 50%;
-    position: absolute;
-}
-@keyframes eserys_juda {
-    0% {
-        transform: translate(100px, 150px) scaleX(1); 
-        rotate: 0deg;
-        scale: 1;
-    }
-    10% {
-        transform: translate(300px,15px) scaleX(1);
-        rotate: -15deg;
-        scale: 1;
-    }
-    12%{
-        transform: translate(300px,15px) scaleX(-1);
-        rotate: -15deg;
-        scale: 1.1;
-    }
-    20%{
-        transform: translate(-100px,-30px) scaleX(-1);
-        rotate: -15deg;
-        scale: 0.9;
-    }
-    21%{
-        transform: translate(-100px,-30px) scaleX(1);
-        rotate: -15deg;
-        scale: 0.75;
-    }
-    35% {
-        transform: translate(300px, -10px); 
-        rotate: 0deg;
-        scale: 1;
-    }
-    36%{
-        transform: translate(300px, -10px) scalex(-1); 
-        rotate: 0deg;
-        scale: 1;
-    }
-    50% {
-        transform: translate(0px, 40px) scalex(-1);
-        rotate: 0deg;
-        scale: 1;
-    }
-    51%{
-        transform: translate(0px, 40px) scalex(1);
-        rotate: 0deg;
-        scale: 1;
-    }
-    65%{
-        transform: translate(300px, 40px) scalex(1);
-        rotate: 0deg;
-        scale: 1;
-    }
-    66%{
-        transform: translate(300px, 40px) scalex(-1);
-        rotate: 0deg;
-        scale: 1;
-    }
-    75% {
-        transform: translate(15px, -150px) scalex(-1);
-        rotate: 15deg;
-        scale: 0.8;
-        z-index:3;
-    }
-    76%{
-        transform: translate(15px, -150px) scalex(1);
-        rotate: 0deg;
-        scale: 0.8;
-    }
-    93%{
-        transform: translate(200px, 50px) scaleX(1);
-        rotate: -15deg;
-        scale: 1;
-    }
-    94%{
-        transform: translate(200px, 50px) scaleX(-1);
-        rotate: -15deg;
-        scale: 1;
-    }
-    99%{
-        transform: translate(100px, 150px) scaleX(-1);
-        rotate: 0deg;
-        scale: 1;
-    }
-    100% {
-        transform: translate(100px, 150px) scaleX(1);
-        rotate: 0deg;
-        scale: 1;
-    }
 }
 
+/* Bigger invisible tap area around both dots, for fingers */
+.lydekos_myg::after,
+.eserio_myg::after {
+    content: "";
+    position: absolute;
+    inset: -14px;
+    border-radius: 50%;
+}
+
+/* x positions are fractions of the pond width (0 = left edge, 1 = right edge),
+   y offsets are percent of the pond height. */
+@keyframes eserys_juda {
+    0%   { transform: translate(calc(var(--travel) * 0.5), 25cqh) scaleX(1);    rotate: 0deg;   scale: 1; }
+    10%  { transform: translate(var(--travel), 2.5cqh) scaleX(1);               rotate: -15deg; scale: 1; }
+    12%  { transform: translate(var(--travel), 2.5cqh) scaleX(-1);              rotate: -15deg; scale: 1.1; }
+    20%  { transform: translate(0, -5cqh) scaleX(-1);                           rotate: -15deg; scale: 0.9; }
+    21%  { transform: translate(0, -5cqh) scaleX(1);                            rotate: -15deg; scale: 0.75; }
+    35%  { transform: translate(var(--travel), -1.7cqh);                        rotate: 0deg;   scale: 1; }
+    36%  { transform: translate(var(--travel), -1.7cqh) scaleX(-1);             rotate: 0deg;   scale: 1; }
+    50%  { transform: translate(calc(var(--travel) * 0.25), 6.7cqh) scaleX(-1); rotate: 0deg;   scale: 1; }
+    51%  { transform: translate(calc(var(--travel) * 0.25), 6.7cqh) scaleX(1);  rotate: 0deg;   scale: 1; }
+    65%  { transform: translate(var(--travel), 6.7cqh) scaleX(1);               rotate: 0deg;   scale: 1; }
+    66%  { transform: translate(var(--travel), 6.7cqh) scaleX(-1);              rotate: 0deg;   scale: 1; }
+    75%  { transform: translate(calc(var(--travel) * 0.29), -25cqh) scaleX(-1); rotate: 15deg;  scale: 0.8; z-index: 3; }
+    76%  { transform: translate(calc(var(--travel) * 0.29), -25cqh) scaleX(1);  rotate: 0deg;   scale: 0.8; }
+    93%  { transform: translate(calc(var(--travel) * 0.75), 8.3cqh) scaleX(1);  rotate: -15deg; scale: 1; }
+    94%  { transform: translate(calc(var(--travel) * 0.75), 8.3cqh) scaleX(-1); rotate: -15deg; scale: 1; }
+    99%  { transform: translate(calc(var(--travel) * 0.5), 25cqh) scaleX(-1);   rotate: 0deg;   scale: 1; }
+    100% { transform: translate(calc(var(--travel) * 0.5), 25cqh) scaleX(1);    rotate: 0deg;   scale: 1; }
+}
+
+/* --- Timer and "time's up" panel --------------------------------------- */
+
 .timer {
-  width: 0;
-  height: 15px;
-  background: #abb01e;
-  animation: countdown 30s linear forwards;
+    flex: none;
+    width: 0;
+    height: 15px;
+    background: #abb01e;
+    animation: countdown 30s linear forwards;
 }
 @keyframes countdown {
-  from { width: 0; }
-  to   { width: 100%; 
-    background: red;
-    }
+    from { width: 0; }
+    to   { width: 100%; background: red; }
 }
 
 .pralaimejai {
     display: block;
-    border: line;
+    box-sizing: border-box;
     border-radius: 10px;
-    box-shadow: #0b2447;
-    padding: min(45px, 16%);
+    padding: min(45px, 6%);
     background-color: rgba(45, 175, 226, 0.5);
-    height: 70vh;
+    height: 70cqh;
     max-height: 350px;
-    width: 70vw;
+    width: min(70vw, 520px);
+    overflow: hidden;
 
     text-align: center;
-    align-items: center;
-    justify-content: center;
 
     grid-area: 3/3;
     z-index: 4;
@@ -288,57 +241,47 @@ body {
     animation-duration: 30s;
 }
 @keyframes pralaimejimas {
-    0% {
-        scale: 0;
-    }
-    99.5%{
-        scale: 0;
-    }
-    100%{
-        scale: 1;
-    }
+    0%    { scale: 0; }
+    99.5% { scale: 0; }
+    100%  { scale: 1; }
 }
 
 .text {
-    margin-top: 100px;
-    margin-bottom: 75px;
+    margin-top: min(100px, 12cqh);
+    margin-bottom: min(75px, 10cqh);
     font-family: 'lucida console', sans-serif;
     color: white;
 }
 
 .pralaimejai_btn {
+    display: inline-block;
     font-family: 'lucida console', sans-serif;
     color: white;
     text-decoration: none;
     background: rgb(206, 113, 69);
     border-radius: 15px;
-    padding-top: 12px;
-    padding-bottom: 12px;
-    padding-left: 20%;
-    padding-right: 20%
+    padding: 12px 20%;
 }
 
 @media (min-width: 700px) { /* kai ekrano plotis didesnis nei 700px */
     .banglente {
-        max-width: 45%;  
+        max-width: 45%;
     }
     .main {
-        margin-top: 12vh;
-        height: 70vh;
+        margin-top: 4vh;
     }
-    .pralaimejai{
+    .pralaimejai {
         font-size: 2rem;
     }
 }
 
-/* easter egg */
+/* --- Easter egg: gaidelis swims across the bottom ------------------------ */
 
-.main .zuvyte{
-    display: inline;
-    background-color:none;
-    width: 300px;
-    align-items: center;
-    grid-area:5;
+.main .zuvyte {
+    position: absolute;
+    bottom: 10%;
+    left: 0;
+    width: calc(100cqw / 6); /* translateX(600%) below = one pond width */
 
     animation-name: zuvyte_juda;
     animation-duration: 30s;
@@ -352,16 +295,8 @@ body {
 }
 
 @keyframes zuvyte_juda {
-  0% {
-    transform: translateX(-200%) translateY(-20px) scale(0);   /* off left, invisible */
-  }
-  70% {
-    transform: translateX(-175%) translateY(-20px) scale(1);   /* entering, full size */
-  }
-  90% {
-    transform: translateX(600%) translateY(-20px) scale(1);    /* almost at right edge */
-  }
-  100% {
-    transform: translateX(625%) translateY(-20px) scale(0);    /* off right, invisible */
-  }
+    0%   { transform: translateX(-200%) translateY(-20px) scale(0); } /* off left, invisible */
+    70%  { transform: translateX(-175%) translateY(-20px) scale(1); } /* entering, full size */
+    90%  { transform: translateX(600%) translateY(-20px) scale(1); }  /* past right edge */
+    100% { transform: translateX(625%) translateY(-20px) scale(0); }  /* off right, invisible */
 }

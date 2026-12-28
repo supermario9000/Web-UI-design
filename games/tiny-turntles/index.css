@@ -289,8 +289,9 @@ img {
 	}
 
 	.title_img {
-		margin: 2vh auto 0;
-		width: 90vw;
+		/* start below the home and leaderboard buttons */
+		margin: 64px auto 0;
+		width: 86vw;
 	}
 
 	.big_turtle_img {
